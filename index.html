@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Zen Resonance - Digital Sanctuary</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#2e4e35",
+                    "surface-bright": "#fdf9f4",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#ffb779",
+                    "inverse-surface": "#31302d",
+                    "primary-container": "#8c5e3c",
+                    "inverse-primary": "#f5ba92",
+                    "secondary": "#8e4e00",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#723e00",
+                    "on-secondary-fixed": "#2e1500",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#6c3a00",
+                    "surface": "#fdf9f4",
+                    "on-tertiary-container": "#cdf2cf",
+                    "outline-variant": "#d5c3b8",
+                    "on-background": "#1c1c19",
+                    "on-primary-fixed": "#301400",
+                    "background": "#fdf9f4",
+                    "outline": "#83746b",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#51443c",
+                    "surface-tint": "#815433",
+                    "surface-container-high": "#ebe8e3",
+                    "primary-fixed": "#ffdcc5",
+                    "surface-container-low": "#f7f3ee",
+                    "on-primary-fixed-variant": "#653d1e",
+                    "on-primary-container": "#ffe3d2",
+                    "primary-fixed-dim": "#f5ba92",
+                    "secondary-fixed": "#ffdcc1",
+                    "surface-variant": "#e6e2dd",
+                    "secondary-container": "#ffa857",
+                    "tertiary-fixed-dim": "#abd0af",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f4f0eb",
+                    "on-tertiary-fixed": "#02210c",
+                    "surface-container": "#f1ede8",
+                    "tertiary-fixed": "#c7ecca",
+                    "primary": "#704627",
+                    "on-surface": "#1c1c19",
+                    "on-error": "#ffffff",
+                    "tertiary": "#37573e",
+                    "surface-dim": "#ddd9d5",
+                    "surface-container-highest": "#e6e2dd",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-container": "#4f7054"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "container-max": "1140px",
+                    "margin-mobile": "20px",
+                    "section-gap": "120px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Playfair Display"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "label-sm": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "headline-lg": ["Playfair Display"],
+                    "headline-md": ["Playfair Display"],
+                    "body-lg": ["Manrope"]
+            },
+            "fontSize": {
+                    "display-lg": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "label-sm": ["13px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["40px", {"lineHeight": "48px", "fontWeight": "600"}],
+                    "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .grain-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.04;
+            background-image: url("https://www.transparenttextures.com/patterns/felt.png");
+        }
+
+        /* ── Bell pendulum swing ── */
+        @keyframes bell-swing {
+            0%   { transform: rotate(0deg); }
+            10%  { transform: rotate(-18deg); }
+            30%  { transform: rotate(16deg); }
+            50%  { transform: rotate(-12deg); }
+            65%  { transform: rotate(9deg); }
+            78%  { transform: rotate(-5deg); }
+            88%  { transform: rotate(3deg); }
+            95%  { transform: rotate(-1.5deg); }
+            100% { transform: rotate(0deg); }
+        }
+        .bell-swing {
+            animation: bell-swing 1.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+            transform-origin: 50% 2%;
+        }
+
+        /* ── Ripple rings expanding from bell center ── */
+        @keyframes ring-expand {
+            0%   { transform: scale(0.9); opacity: 0.75; }
+            100% { transform: scale(3);   opacity: 0; }
+        }
+        .ring-expanding {
+            animation: ring-expand 1.6s ease-out forwards;
+        }
+
+        /* ── Golden glow pulse on bell strike ── */
+        @keyframes bell-glow {
+            0%   { filter: drop-shadow(0 0 0px rgba(200,140,40,0)); }
+            30%  { filter: drop-shadow(0 0 28px rgba(200,140,40,0.85)); }
+            100% { filter: drop-shadow(0 0 0px rgba(200,140,40,0)); }
+        }
+        .bell-glowing {
+            animation: bell-glow 1.2s ease-out forwards;
+        }
+
+        /* ── Monk bounce while running ── */
+        @keyframes run-bounce {
+            0%, 100% { transform: translateY(0px); }
+            50%       { transform: translateY(-8px); }
+        }
+        .running-bounce {
+            animation: run-bounce 0.28s ease-in-out infinite;
+        }
+        @keyframes run-bounce-flip {
+            0%, 100% { transform: scaleX(-1) translateY(0px); }
+            50%       { transform: scaleX(-1) translateY(-8px); }
+        }
+        .running-bounce-flip {
+            animation: run-bounce-flip 0.28s ease-in-out infinite;
+        }
+
+        /* ── Lock page scroll — section transitions handled by JS ── */
+        html, body { overflow: hidden; height: 100%; }
+
+        /* ── Section stack ── */
+        main > section {
+            position: fixed;
+            inset: 0;
+            overflow-y: auto;
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+
+        /* ── Petal scatter from bell ── */
+        @keyframes petal-fly {
+            0%   { transform: translate(0,0) rotate(0deg) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.1); opacity: 0; }
+        }
+
+        /* ── Card deal-in from above ── */
+        @keyframes card-deal {
+            0%   {
+                transform: translateY(var(--from-y, -140px)) scale(0.35) rotate(var(--from-r, 0deg));
+                opacity: 0;
+                filter: blur(4px);
+            }
+            65%  { filter: blur(0); }
+            100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+        }
+        .card-deal { opacity: 0; }
+        .card-deal-animate {
+            animation: card-deal 0.7s cubic-bezier(0.34, 1.45, 0.64, 1) forwards;
+        }
+
+        /* ── Monk nav menu (fixed bottom-right) ── */
+        #monk-menu {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 9990;
+        }
+        #monk-menu-sprite {
+            width: clamp(88px, 9vw, 130px);
+            display: block;
+            filter: drop-shadow(0 4px 14px rgba(0,0,0,0.22));
+            cursor: pointer;
+            transform: scaleX(-1);
+            transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        #monk-menu:hover #monk-menu-sprite { transform: scaleX(-1) translateY(-8px); }
+
+        @keyframes monk-wiggle {
+            0%,100%{ transform:scaleX(-1) rotate(0deg); }
+            20%    { transform:scaleX(-1) rotate(-10deg); }
+            45%    { transform:scaleX(-1) rotate(7deg); }
+            65%    { transform:scaleX(-1) rotate(-4deg); }
+            82%    { transform:scaleX(-1) rotate(2deg); }
+        }
+        .monk-wiggle { animation: monk-wiggle 0.65s ease-in-out; }
+
+        /* Menu item pills */
+        #menu-items {
+            position: absolute;
+            bottom: calc(100% + 6px);
+            right: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 9px;
+        }
+        .menu-btn {
+            background: rgba(255,252,248,0.96);
+            backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(112,70,39,0.18);
+            border-radius: 9999px;
+            padding: 7px 20px 7px 14px;
+            font-family: 'Manrope', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            color: #704627;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 2px 14px rgba(112,70,39,0.10);
+            opacity: 0;
+            transform: translateX(18px) scale(0.88);
+            pointer-events: none;
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s,
+                        opacity 0.3s ease, transform 0.38s cubic-bezier(0.34,1.56,0.64,1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .menu-btn .icon { font-size: 16px; }
+        .menu-btn:hover, .menu-btn.active {
+            background: #704627;
+            color: #fff;
+            box-shadow: 0 4px 22px rgba(112,70,39,0.32);
+        }
+        #monk-menu:hover .menu-btn {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+            pointer-events: auto;
+        }
+        #monk-menu:hover .menu-btn:nth-child(1){ transition-delay: 0s,    0s,    0.00s; }
+        #monk-menu:hover .menu-btn:nth-child(2){ transition-delay: 0s,    0s,    0.06s; }
+        #monk-menu:hover .menu-btn:nth-child(3){ transition-delay: 0s,    0s,    0.12s; }
+        #monk-menu:hover .menu-btn:nth-child(4){ transition-delay: 0s,    0s,    0.18s; }
+        #monk-menu:hover .menu-btn:nth-child(5){ transition-delay: 0s,    0s,    0.24s; }
+
+        /* thought-bubble connector dots */
+        .bubble-dots {
+            position: absolute;
+            bottom: -2px;
+            right: 28px;
+            display: flex;
+            flex-direction: column-reverse;
+            align-items: center;
+            gap: 3px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s 0.25s;
+        }
+        #monk-menu:hover .bubble-dots { opacity: 1; }
+        .bubble-dots span {
+            display: block;
+            border-radius: 50%;
+            background: rgba(112,70,39,0.28);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="grain-overlay"></div>
+
+<!-- ═══ FIXED MONK MENU ═══════════════════════════════════════════════ -->
+<div id="monk-menu">
+  <div id="menu-items">
+    <button class="menu-btn" data-target="hero">
+      <span class="icon">🔔</span> Về Chuông
+    </button>
+    <button class="menu-btn" data-target="ngoi-thuyen">
+      <span class="icon">🛶</span> Ngồi Thuyền
+    </button>
+    <button class="menu-btn" data-target="thuyen-ca">
+      <span class="icon">🎵</span> Thuyền Ca
+    </button>
+    <button class="menu-btn" data-target="loi-nho">
+      <span class="icon">🌿</span> Lối Nhỏ
+    </button>
+    <button class="menu-btn" data-target="loi-nhan">
+      <span class="icon">✉️</span> Lời Nhắn
+    </button>
+  </div>
+  <!-- Thought-bubble connector dots -->
+  <div class="bubble-dots">
+    <span style="width:10px;height:10px;"></span>
+    <span style="width:7px;height:7px;"></span>
+    <span style="width:4px;height:4px;"></span>
+  </div>
+  <img id="monk-menu-sprite" src="static/monk-idle.png" alt="Chú tiểu" />
+</div>
+
+<main>
+<!-- Interactive Hero Scene -->
+<section class="relative h-screen min-h-[700px] overflow-hidden" id="hero">
+
+  <!-- Background -->
+  <img src="static/bg.png" alt="" class="absolute inset-0 w-full h-full object-cover select-none pointer-events-none" />
+  <!-- Bottom fade into page background -->
+  <div class="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-black/15 pointer-events-none"></div>
+
+  <!-- Instruction badge -->
+  <div class="absolute top-6 left-1/2 -translate-x-1/2 z-30 pointer-events-none">
+    <div class="bg-black/30 backdrop-blur-sm px-6 py-2 rounded-full text-white font-label-sm animate-pulse whitespace-nowrap">
+      — KHOẢNH KHẮC CHÁNH NIỆM &nbsp;·&nbsp; <span class="italic font-normal opacity-80">Nhấn vào chuông</span>
+    </div>
+  </div>
+
+  <!-- Bell (clickable, centered) -->
+  <div id="bell-wrap"
+       class="absolute left-1/2 -translate-x-1/2 z-20 cursor-pointer select-none group"
+       style="top: 5%;"
+       onclick="strikeBell()">
+    <!-- Ripple ring 1 -->
+    <div id="ripple-1"
+         class="absolute rounded-full border-2 border-amber-300/60 pointer-events-none hidden"
+         style="inset: -25%;"></div>
+    <!-- Ripple ring 2 (delayed) -->
+    <div id="ripple-2"
+         class="absolute rounded-full border-2 border-amber-300/35 pointer-events-none hidden"
+         style="inset: -45%;"></div>
+    <!-- Bell image -->
+    <img id="main-bell"
+         src="static/bell.png"
+         alt="Temple Bell"
+         class="w-52 md:w-72 lg:w-80 drop-shadow-2xl select-none transition-[filter] duration-300 group-hover:drop-shadow-[0_0_18px_rgba(200,140,40,0.55)]" />
+    <!-- Hover hint -->
+    <div class="absolute -bottom-9 left-1/2 -translate-x-1/2 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+      <span class="inline-flex items-center gap-1 bg-white/80 backdrop-blur-sm text-on-surface px-3 py-1 rounded-full text-xs font-label-sm shadow">
+        <span class="material-symbols-outlined text-primary" style="font-size:14px">touch_app</span>Chạm vào chuông
+      </span>
+    </div>
+  </div>
+
+  <!-- Bell sound -->
+  <audio id="bell-sound" src="static/sounds/temple_bell.mp3" preload="auto"></audio>
+</section>
+
+<!-- ═══ SECTION: NGỒI THUYỀN ════════════════════════════════════════════ -->
+<section class="bg-surface-container-low" id="ngoi-thuyen">
+<div class="h-full flex flex-col justify-center px-margin-mobile md:px-gutter max-w-container-max mx-auto py-20">
+  <div class="mb-12">
+    <span class="text-primary font-label-sm tracking-widest uppercase block mb-2">🛶 Ngồi Thuyền</span>
+    <h2 class="font-display-lg text-headline-lg text-on-surface">Tư Thế Ngồi Thuyền</h2>
+    <p class="text-on-surface-variant mt-3 italic">Những tư thế đưa tâm hồn trôi nhẹ trên dòng nước bình yên.</p>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+    <div class="bg-surface p-8 rounded-xl border border-outline-variant hover:shadow-xl transition-all group card-deal">
+      <div class="aspect-square mb-6 overflow-hidden rounded-lg bg-surface-container relative">
+        <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" alt="Tư thế hoa sen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3iX7Azf7LB44iF6G4PfE3rduM9aGnpRhVz2MY057CqnbiUnj-_Kl4fSG8GlaobGTzOc7OoGst_3DpbWPxdgPBKQboAAhh-xp3k-h_t7mZQnUy94ynRi_RWysvvjZ7QdsUQUxrsBp-tlsI13o7g567-OFWtc3K8HvTJSgKPCdrpdFdGGj6C_Xe0xhdPB_D9pD5wVCtOXm1MXXtP8Q2ggOcTeVvWsi3Uu3XSwC7q3FoXNDvnYFylk-QpzSiwGiTkhmTj-ofyBXC4BM"/>
+      </div>
+      <h3 class="font-display-lg text-headline-md text-on-surface mb-2">Tư Thế Hoa Sen</h3>
+      <p class="text-on-surface-variant font-body-md">Ngồi vững chắc như đóa sen trên mặt nước, tâm thức nở rộng không vướng bùn lầy.</p>
+    </div>
+    <div class="bg-surface p-8 rounded-xl border border-outline-variant hover:shadow-xl transition-all group translate-y-0 md:translate-y-8 card-deal">
+      <div class="aspect-square mb-6 overflow-hidden rounded-lg bg-surface-container relative">
+        <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" alt="Thiền trên sóng" src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=600&q=80"/>
+      </div>
+      <h3 class="font-display-lg text-headline-md text-on-surface mb-2">Thiền Trên Sóng</h3>
+      <p class="text-on-surface-variant font-body-md">Để mỗi con sóng là một hơi thở — lên rồi xuống, đến rồi đi, tâm vẫn tại đây.</p>
+    </div>
+    <div class="bg-surface p-8 rounded-xl border border-outline-variant hover:shadow-xl transition-all group card-deal">
+      <div class="aspect-square mb-6 overflow-hidden rounded-lg bg-surface-container relative">
+        <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" alt="Thả trôi" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUZZFx8MPm9FIwyTM7m4nqI11VEVRn0OtRxj7JDgEbApxCrgzjCYIGDtmxnO5UkkELEgABXbi14b74uNw2h8RtYPGuJqymM_qfOm7k-zeoC93a1w7iBWEFVSU5lePA6sEnixjM3X62MR8iRlC4HLtV2yvgeW8lcFLqJssGvAe9pcpt1FMI0QzFiprLBdfSzPfSy34ZoRhhGOiaK1oMQ_Ttw9gFmNZOEfObsSqcgwwV9eU29om6lJ0yDo9MAuvmO_cbq5_YoDLc4KE"/>
+      </div>
+      <h3 class="font-display-lg text-headline-md text-on-surface mb-2">Thả Trôi</h3>
+      <p class="text-on-surface-variant font-body-md">Buông tay chèo, nhắm mắt lại — dòng sông biết nơi nó chảy, tâm ta biết nơi nó về.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ SECTION: THUYỀN CA ══════════════════════════════════════════════ -->
+<section class="bg-background" id="thuyen-ca">
+<div class="h-full flex flex-col justify-center px-margin-mobile md:px-gutter max-w-container-max mx-auto py-20">
+  <div class="mb-12">
+    <span class="text-primary font-label-sm tracking-widest uppercase block mb-2">🎵 Thuyền Ca</span>
+    <h2 class="font-display-lg text-headline-lg text-on-surface">Âm Thanh Thuyền Ca</h2>
+    <p class="text-on-surface-variant mt-3 italic">Những bản nhạc đưa tâm hồn về miền nước lặng gió êm.</p>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+    <div class="bg-surface p-8 rounded-xl border border-outline-variant hover:shadow-xl transition-all group card-deal" id="tc-card-1">
+      <div class="aspect-square mb-6 overflow-hidden rounded-lg bg-surface-container relative">
+        <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" alt="Chuông Đại Hồng" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPcDSYV8rUdHVRF6vtmTiVKSrsICU9WWZTNfXrJEdpA9TA_0li1xOiGX6_0h00QIH6YoC7ryq8N_TQ9naYTsxrvy8DEllXho8CsFCxyUPB08px0Mm3zm0YZWqnR9f9VnkV5XtkW7O8DX8Nk3m3if_TGNK_H8pl6t_aePOaBYQ0EmfGnkiTEekadhlldfMCybOW6Uk7ro5VQrRseDQx1sQaDtmmjm8cGYEH6VGyQGF3SRtNkUg6-DBu6yOHAuiUuyrhq6O-VTvJv94"/>
+        <button class="absolute inset-0 m-auto w-16 h-16 bg-primary text-on-primary rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity transform scale-90 group-hover:scale-100">
+          <span class="material-symbols-outlined text-3xl">play_arrow</span>
+        </button>
+      </div>
+      <h3 class="font-display-lg text-headline-md text-on-surface mb-2">Chuông Đại Hồng</h3>
+      <p class="text-on-surface-variant font-body-md">Âm trầm, vang xa, thích hợp để đánh thức tâm trí và bắt đầu buổi thiền định dài.</p>
+    </div>
+    <div class="bg-surface p-8 rounded-xl border border-outline-variant hover:shadow-xl transition-all group translate-y-0 md:translate-y-8 card-deal" id="tc-card-2">
+      <div class="aspect-square mb-6 overflow-hidden rounded-lg bg-surface-container relative">
+        <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" alt="Chuông Xoay" src="https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?w=600&q=80"/>
+        <button class="absolute inset-0 m-auto w-16 h-16 bg-primary text-on-primary rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity transform scale-90 group-hover:scale-100">
+          <span class="material-symbols-outlined text-3xl">play_arrow</span>
+        </button>
+      </div>
+      <h3 class="font-display-lg text-headline-md text-on-surface mb-2">Chuông Xoay</h3>
+      <p class="text-on-surface-variant font-body-md">Tần số thanh khiết, tác động sâu vào các luân xa, giúp cân bằng năng lượng nội tại.</p>
+    </div>
+    <div class="bg-surface p-8 rounded-xl border border-outline-variant hover:shadow-xl transition-all group card-deal" id="tc-card-3">
+      <div class="aspect-square mb-6 overflow-hidden rounded-lg bg-surface-container relative">
+        <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" alt="Phong Linh" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAZFkccIbD8mmsC9I8TbAz4EfBlsZHuaihmEsCNjvIxQMPmdPBPRR5158_OzXmEDrzP5Lmg_9PVY-8wyBQCmGIxYt43gf2KU0hyGmYJQH3bmXy9jFx4kRnhJ-pn4IclvnSWdBJkJzJdjKlSQx55BSGIDoi0rF9oLy5xO861wp1jIF-B24ifHSmVRHzD-UV3Jp0iOUzbb3Dsohfp8lutOvsb9DpcaZfd1_aLzR1Wf27sROC7xQa75id_sPy-iPFuEp-V2lrk0RYw3Q"/>
+        <button class="absolute inset-0 m-auto w-16 h-16 bg-primary text-on-primary rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity transform scale-90 group-hover:scale-100">
+          <span class="material-symbols-outlined text-3xl">play_arrow</span>
+        </button>
+      </div>
+      <h3 class="font-display-lg text-headline-md text-on-surface mb-2">Phong Linh</h3>
+      <p class="text-on-surface-variant font-body-md">Tiếng chuông gió nhẹ nhàng, mang lại cảm giác thanh thản như đang dạo bước trong rừng thiền.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ SECTION: LỐI NHỎ ════════════════════════════════════════════════ -->
+<section class="bg-surface-container" id="loi-nho">
+<div class="h-full flex flex-col justify-center px-margin-mobile md:px-gutter max-w-container-max mx-auto py-20">
+  <div class="text-center mb-12">
+    <span class="text-primary font-label-sm tracking-widest uppercase block mb-2">🌿 Lối Nhỏ</span>
+    <h2 class="font-display-lg text-headline-lg text-on-surface">Lối Nhỏ Bình An</h2>
+    <p class="text-on-surface-variant mt-3">Những chia sẻ về lối sống tỉnh thức và bình yên.</p>
+  </div>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+    <article class="bg-surface rounded-2xl overflow-hidden flex flex-col group border border-transparent hover:border-outline-variant transition-all">
+      <div class="h-64 overflow-hidden">
+        <img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" alt="Thiền định" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUZZFx8MPm9FIwyTM7m4nqI11VEVRn0OtRxj7JDgEbApxCrgzjCYIGDtmxnO5UkkELEgABXbi14b74uNw2h8RtYPGuJqymM_qfOm7k-zeoC93a1w7iBWEFVSU5lePA6sEnixjM3X62MR8iRlC4HLtV2yvgeW8lcFLqJssGvAe9pcpt1FMI0QzFiprLBdfSzPfSy34ZoRhhGOiaK1oMQ_Ttw9gFmNZOEfObsSqcgwwV9eU29om6lJ0yDo9MAuvmO_cbq5_YoDLc4KE"/>
+      </div>
+      <div class="p-8 flex-1">
+        <span class="font-label-sm text-primary tracking-widest uppercase">Pháp Thoại</span>
+        <h3 class="font-display-lg text-headline-md text-on-surface my-3">Nghệ thuật lắng nghe tiếng chuông</h3>
+        <p class="text-on-surface-variant mb-6">Học cách để tâm hồn trở nên tĩnh lặng trước những xô bồ, bắt đầu từ việc lắng nghe trọn vẹn một nhịp chuông...</p>
+        <a class="text-secondary font-label-sm flex items-center gap-2 hover:gap-4 transition-all" href="#">ĐỌC TIẾP <span class="material-symbols-outlined">trending_flat</span></a>
+      </div>
+    </article>
+    <div class="flex flex-col gap-gutter">
+      <article class="bg-surface p-6 rounded-2xl flex gap-6 items-center group border border-transparent hover:border-outline-variant transition-all">
+        <div class="w-28 h-28 rounded-xl overflow-hidden flex-shrink-0">
+          <img class="w-full h-full object-cover" alt="Thiền sáng" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3iX7Azf7LB44iF6G4PfE3rduM9aGnpRhVz2MY057CqnbiUnj-_Kl4fSG8GlaobGTzOc7OoGst_3DpbWPxdgPBKQboAAhh-xp3k-h_t7mZQnUy94ynRi_RWysvvjZ7QdsUQUxrsBp-tlsI13o7g567-OFWtc3K8HvTJSgKPCdrpdFdGGj6C_Xe0xhdPB_D9pD5wVCtOXm1MXXtP8Q2ggOcTeVvWsi3Uu3XSwC7q3FoXNDvnYFylk-QpzSiwGiTkhmTj-ofyBXC4BM"/>
+        </div>
+        <div>
+          <span class="font-label-sm text-tertiary">Thực Hành</span>
+          <h4 class="font-display-lg text-headline-md text-on-surface mt-1 mb-1">5 phút thiền mỗi sáng</h4>
+          <p class="text-on-surface-variant text-sm line-clamp-2">Cách thiết lập thói quen tỉnh thức đơn giản cho người bận rộn.</p>
+        </div>
+      </article>
+      <article class="bg-surface p-6 rounded-2xl flex gap-6 items-center group border border-transparent hover:border-outline-variant transition-all">
+        <div class="w-28 h-28 rounded-xl overflow-hidden flex-shrink-0">
+          <img class="w-full h-full object-cover" alt="Trà đạo" src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=300&q=80"/>
+        </div>
+        <div>
+          <span class="font-label-sm text-tertiary">Trà Đạo</span>
+          <h4 class="font-display-lg text-headline-md text-on-surface mt-1 mb-1">Trà và Sự Tĩnh Lặng</h4>
+          <p class="text-on-surface-variant text-sm line-clamp-2">Tìm thấy sự an nhiên trong từng chén trà ấm nóng giữa ngày đông.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ SECTION: LỜI NHẮN ════════════════════════════════════════════════ -->
+<section class="bg-surface-container-highest" id="loi-nhan">
+<div class="h-full flex items-center justify-center px-margin-mobile md:px-gutter py-20">
+  <div class="w-full max-w-[680px] bg-surface p-12 md:p-16 rounded-3xl shadow-sm border border-outline-variant">
+    <div class="text-center mb-10">
+      <span class="text-primary font-label-sm tracking-widest uppercase block mb-2">✉️ Lời Nhắn</span>
+      <h2 class="font-display-lg text-headline-lg text-on-surface mb-3">Gửi Lời Nhắn</h2>
+      <p class="text-on-surface-variant italic">Chúng tôi luôn lắng nghe những chia sẻ từ bạn.</p>
+    </div>
+    <form class="space-y-8">
+      <div class="relative">
+        <input class="w-full bg-transparent border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 px-0 py-2 transition-all outline-none peer" id="name" placeholder=" " type="text"/>
+        <label class="absolute left-0 top-2 -translate-y-6 text-primary font-label-sm transition-all peer-placeholder-shown:translate-y-0 peer-placeholder-shown:text-on-surface-variant pointer-events-none" for="name">Họ và Tên</label>
+      </div>
+      <div class="relative">
+        <input class="w-full bg-transparent border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 px-0 py-2 transition-all outline-none peer" id="email" placeholder=" " type="email"/>
+        <label class="absolute left-0 top-2 -translate-y-6 text-primary font-label-sm transition-all peer-placeholder-shown:translate-y-0 peer-placeholder-shown:text-on-surface-variant pointer-events-none" for="email">Địa chỉ Email</label>
+      </div>
+      <div class="relative">
+        <textarea class="w-full bg-transparent border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 px-0 py-2 transition-all outline-none resize-none peer" id="message" placeholder=" " rows="3"></textarea>
+        <label class="absolute left-0 top-2 -translate-y-6 text-primary font-label-sm transition-all peer-placeholder-shown:translate-y-0 peer-placeholder-shown:text-on-surface-variant pointer-events-none" for="message">Lời nhắn của bạn</label>
+      </div>
+      <button class="w-full bg-primary text-on-primary py-4 rounded-xl font-label-sm text-label-sm hover:opacity-90 transition-all active:scale-[0.98]" type="submit">GỬI YÊU CẦU</button>
+    </form>
+  </div>
+</div>
+</section>
+</main>
+<script>
+    // ═══════════════════════════════════════════════════════════════════════
+    //  MONK MENU — hover to show sections, no scroll navigation
+    // ═══════════════════════════════════════════════════════════════════════
+
+    // ── Section stack setup ───────────────────────────────────────────────
+    const allSections = Array.from(document.querySelectorAll('main > section'));
+    let   isTransitioning = false;
+    const cardsDone = new Set();
+
+    allSections.forEach((s, i) => {
+        s.style.opacity       = i === 0 ? '1' : '0';
+        s.style.transform     = i === 0 ? 'translateY(0)' : 'translateY(28px)';
+        s.style.pointerEvents = i === 0 ? 'auto' : 'none';
+    });
+
+    // ── Navigate to a section by id ───────────────────────────────────────
+    function navigateTo(targetId) {
+        if (isTransitioning) return;
+        const target = document.getElementById(targetId);
+        if (!target) return;
+
+        const current = allSections.find(s => s.style.opacity === '1');
+        if (current === target) return;
+
+        isTransitioning = true;
+
+        if (current) {
+            current.style.opacity       = '0';
+            current.style.transform     = 'translateY(-22px)';
+            current.style.pointerEvents = 'none';
+        }
+        target.style.opacity       = '1';
+        target.style.transform     = 'translateY(0)';
+        target.style.pointerEvents = 'auto';
+
+        // Card deal-in on first visit to card sections
+        const CARD_SECTIONS = ['ngoi-thuyen', 'thuyen-ca'];
+        if (CARD_SECTIONS.includes(targetId) && !cardsDone.has(targetId)) {
+            cardsDone.add(targetId);
+            setTimeout(() => animateCardsIn(target), 300);
+        }
+
+        // Update active state on menu buttons
+        document.querySelectorAll('.menu-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.target === targetId);
+        });
+
+        setTimeout(() => { isTransitioning = false; }, 600);
+    }
+
+    // ── Card deal-in for a given section ──────────────────────────────────
+    function animateCardsIn(section) {
+        section.querySelectorAll('.card-deal').forEach((card, i) => {
+            card.style.setProperty('--from-y', `${-(130 + i * 25)}px`);
+            card.style.setProperty('--from-r', `${(i - 1) * 14}deg`);
+            card.style.animationDelay = `${i * 0.18}s`;
+            card.classList.add('card-deal-animate');
+        });
+    }
+
+    // ── Keyboard → bell swing when on hero ───────────────────────────────
+    window.addEventListener('keydown', (e) => {
+        // Ignore modifier-only keys and when typing in form fields
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (['Meta','Control','Alt','Shift','Tab','CapsLock'].includes(e.key)) return;
+
+        const heroSection = document.getElementById('hero');
+        if (heroSection && heroSection.style.opacity === '1') {
+            const bellImg = document.getElementById('main-bell');
+            bellImg.classList.remove('bell-swing');
+            void bellImg.offsetWidth;
+            bellImg.classList.add('bell-swing');
+        }
+    });
+
+    // ── Monk menu button clicks ───────────────────────────────────────────
+    document.querySelectorAll('.menu-btn').forEach(btn => {
+        btn.addEventListener('click', () => navigateTo(btn.dataset.target));
+    });
+
+    // ── Monk menu sprite click → go home ─────────────────────────────────
+    document.getElementById('monk-menu-sprite').addEventListener('click', () => {
+        navigateTo('hero');
+    });
+
+    // ── Petal scatter ─────────────────────────────────────────────────────
+    function launchPetals() {
+        const bellWrap = document.getElementById('bell-wrap');
+        if (!bellWrap) return;
+        const rect   = bellWrap.getBoundingClientRect();
+        const ox     = rect.left + rect.width  / 2;
+        const oy     = rect.top  + rect.height * 0.7;
+        const colors = ['#ffb7c5','#ffd6e0','#ffc8a2','#ffecb3','#f8bbd0','#fff9c4','#ffe0b2','#fce4ec'];
+
+        for (let i = 0; i < 32; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const dist  = Math.random() * 280 + 90;
+            const p = document.createElement('div');
+            p.style.cssText = `
+                position:fixed;left:${ox}px;top:${oy}px;
+                width:${Math.random()*14+7}px;height:${(Math.random()*14+7)*0.55}px;
+                background:${colors[Math.floor(Math.random()*colors.length)]};
+                border-radius:50% 0 50% 50%;transform-origin:center;
+                pointer-events:none;z-index:9997;
+                --tx:${Math.cos(angle)*dist}px;
+                --ty:${Math.sin(angle)*dist+55}px;
+                --rot:${Math.random()*720-360}deg;
+                animation:petal-fly ${Math.random()*0.9+1.1}s ease-out ${Math.random()*0.4}s both;
+            `;
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 2200);
+        }
+    }
+
+    // ── Auto-trigger bell + monk wiggle on load ───────────────────────────
+    window.addEventListener('load', () => {
+        setTimeout(() => { if (!isAnimating) strikeBell(); }, 1600);
+    });
+
+    // ═══════════════════════════════════════════════════════════════════════
+    //  BELL STRIKE — full monk animation using a fixed-position clone
+    //  (keeps #monk-menu layout intact while monk "runs" across the screen)
+    // ═══════════════════════════════════════════════════════════════════════
+
+    let isAnimating = false;
+
+    function strikeBell() {
+        if (isAnimating) return;
+        isAnimating = true;
+
+        const monkMenuSprite = document.getElementById('monk-menu-sprite');
+        const bellWrap = document.getElementById('bell-wrap');
+        const bellImg  = document.getElementById('main-bell');
+        const ripple1  = document.getElementById('ripple-1');
+        const ripple2  = document.getElementById('ripple-2');
+        const sound    = document.getElementById('bell-sound');
+
+        // Snapshot positions
+        const monkRect = monkMenuSprite.getBoundingClientRect();
+        const bellRect = bellWrap.getBoundingClientRect();
+
+        // ── Spawn a fixed-position monk clone for the animation ───────────
+        const wrap = document.createElement('div');
+        wrap.style.cssText = `
+            position:fixed; left:${monkRect.left}px; top:${monkRect.top}px;
+            width:${monkRect.width}px; height:${monkRect.height}px;
+            z-index:9995; pointer-events:none;
+            transition: transform 0.88s cubic-bezier(0.4,0,0.2,1);
+        `;
+        const spr = document.createElement('img');
+        spr.src = 'static/monk-run.png';
+        spr.style.cssText = 'width:100%; filter:drop-shadow(0 4px 14px rgba(0,0,0,.2));';
+        spr.className = 'running-bounce-flip'; // face left toward bell
+        wrap.appendChild(spr);
+        document.body.appendChild(wrap);
+        monkMenuSprite.style.opacity = '0'; // hide original while clone runs
+
+        // ── Step 1 · Run toward bell ──────────────────────────────────────
+        const monkCx   = monkRect.left + monkRect.width / 2;
+        const targetCx = bellRect.left + bellRect.width * 0.58 + monkRect.width * 0.25;
+        const deltaX   = targetCx - monkCx; // negative (move left)
+
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            wrap.style.transform = `translateX(${deltaX}px)`;
+        }));
+
+        // ── Step 2 · Raise hammer ─────────────────────────────────────────
+        setTimeout(() => {
+            wrap.style.transition = '';
+            spr.className = '';
+            spr.src = 'static/monk-hammer.png';
+            spr.style.transform = 'scaleX(-1)';
+        }, 900);
+
+        // ── Step 3 · STRIKE ───────────────────────────────────────────────
+        setTimeout(() => {
+            spr.src = 'static/monk-hit.png';
+
+            bellImg.classList.remove('bell-swing', 'bell-glowing');
+            void bellImg.offsetWidth;
+            bellImg.classList.add('bell-swing', 'bell-glowing');
+
+            [ripple1, ripple2].forEach((r, i) => {
+                setTimeout(() => {
+                    r.classList.remove('hidden', 'ring-expanding');
+                    void r.offsetWidth;
+                    r.classList.add('ring-expanding');
+                    r.classList.remove('hidden');
+                }, i * 320);
+            });
+
+            launchPetals();
+            document.body.style.filter = 'brightness(1.07)';
+            setTimeout(() => { document.body.style.filter = ''; }, 160);
+            sound.currentTime = 0;
+            sound.play().catch(() => {});
+        }, 1200);
+
+        // ── Step 4 · Run back ─────────────────────────────────────────────
+        setTimeout(() => {
+            bellImg.classList.remove('bell-swing', 'bell-glowing');
+            ripple1.classList.add('hidden');
+            ripple2.classList.add('hidden');
+
+            spr.style.transform = '';
+            spr.src = 'static/monk-run.png';
+            spr.className = 'running-bounce'; // face right
+            wrap.style.transition = 'transform 0.88s cubic-bezier(0.4,0,0.2,1)';
+            wrap.style.transform = 'translateX(0)';
+        }, 1950);
+
+        // ── Step 5 · Idle & cleanup ───────────────────────────────────────
+        setTimeout(() => {
+            wrap.remove();
+            monkMenuSprite.style.opacity = '1';
+            isAnimating = false;
+        }, 2850);
+    }
+
+
+</script>
+</body></html>
